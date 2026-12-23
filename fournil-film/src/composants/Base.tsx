@@ -12,7 +12,7 @@ export type PropsPlan = {
   suivant?: string;
   photo: { largeur: number; hauteur: number };
   /** Fichiers facultatifs présents dans assets/. */
-  fichiers?: { logo?: string; croque?: string };
+  fichiers?: { logo?: string; croque?: string; musique?: string; voix?: string };
 };
 
 type PropsCalque = { x?: number; y?: number; zoom?: number; angle?: number; opacite?: number; origine?: [number, number]; children: ReactNode };

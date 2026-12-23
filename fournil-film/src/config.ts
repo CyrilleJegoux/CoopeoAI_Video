@@ -158,6 +158,15 @@ export const ECLAIR = {
 /** Phrase dictée du plan 4 (en images) : à caler sur la voix quand elle sera enregistrée. */
 export const DICTEE = { debut: 12, duree: 38 } as const;
 
+/** Pistes audio. Les fichiers de `musique` sont essayés dans l'ordre ; le dernier est composé par `npm run son`. */
+export const SONS = {
+  musique: ["musique.mp3", "musique.wav", "derives/musique-provisoire.mp3"],
+  bruitages: "derives/bruitages.mp3",
+  /** Facultatif : la phrase dictée du plan 4. */
+  voix: "voix-plan-04.mp3",
+  volumes: { musique: 0.8, musiqueSousLaVoix: 0.28, bruitages: 0.8, voix: 1 },
+} as const;
+
 /** Images pendant lesquelles un plan finit de sortir sous le plan suivant. */
 export const SORTIE = 20;
 

@@ -1,11 +1,12 @@
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { COULEURS, ECLAIR, FORMAT, POLICE } from "../config.ts";
+import type { PropsPlan } from "../composants/Base.tsx";
 import { Eclair } from "../composants/Eclair.tsx";
 
 export type PropsEclair = {
   /** Taille réelle du fichier photo (mesurée au lancement). */
   photo: { largeur: number; hauteur: number };
-  fichiers?: { logo?: string; croque?: string };
+  fichiers?: PropsPlan["fichiers"];
   /** Pour comparer : force la taille de l'image de référence, même si la photo devient floue. */
   agrandir?: boolean;
 };

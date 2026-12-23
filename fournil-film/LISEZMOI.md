@@ -1,10 +1,20 @@
 # Film Fournil : « L'histoire d'un éclair »
 
-- **Changer un texte, un prix, une couleur ou une durée** : tout est dans `src/config.ts`. Lancer ensuite `npm run verifier` pour contrôler les calculs.
-- **Retirer un plan** : `actif: false` dans `src/config.ts`. Le film raccourcit tout seul.
-- **Marquer un plan « Bientôt »** : `bientot: true`.
-- **Ajouter un fichier** (logo, musique, voix…) : le déposer dans `assets/` avec le nom exact donné dans `assets/A-COMPLETER.md`.
-- **Remplacer la photo de l'éclair** : même nom de fichier, puis `npm run masque` pour recalculer la zone du reflet.
-- **Voir le film sur son ordinateur** : `npm install`, puis `npm run studio`.
+Les vidéos sont dans `livrables/` : `film-fournil-avec-son.mp4` et `film-fournil-sans-son.mp4`.
 
-Avancement : étape 3 (16 plans animés, film muet complet dans `apercus/`). Reste : musique, bruitages, rendu final.
+## Modifier le film
+- **Un texte, un prix, une couleur, une durée** : tout est dans `src/config.ts`. Lancer ensuite `npm run verifier` pour contrôler les calculs.
+- **Retirer un plan** : `actif: false`. Le film raccourcit tout seul. Lancer ensuite `npm run son` pour recaler l'audio.
+- **Marquer un plan « Bientôt »** : `bientot: true`.
+- **Volumes** : `SONS.volumes` dans `src/config.ts`.
+
+## Ajouter un fichier
+Le déposer dans `assets/` avec le nom exact donné dans `assets/A-COMPLETER.md` (logo, éclair croqué, musique, voix). Il est utilisé au rendu suivant.
+- Une vraie musique remplace la provisoire, mais il faut encore caler les changements de plan sur son tempo.
+- Nouvelle photo d'éclair : lancer `npm run masque`. Photo croquée : lancer `npm run son` pour ajouter le croc.
+
+## Commandes
+- `npm install` : à faire une fois.
+- `npm run studio` : voir le film et le modifier en direct.
+- `npm run rendu` : fabriquer les deux vidéos.
+- `npm run son` et `npm run masque` demandent Python : `pip install -r scripts/requirements.txt`.

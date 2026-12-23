@@ -7,6 +7,8 @@
   "scripts": {
     "studio": "remotion studio",
     "verifier": "tsc --noEmit && node scripts/verifier-donnees.ts",
+    "rendu": "remotion render src/index.ts Film livrables/film-fournil-avec-son.mp4 --audio-bitrate=256k && remotion ffmpeg -y -i livrables/film-fournil-avec-son.mp4 -an -c:v copy livrables/film-fournil-sans-son.mp4",
+    "son": "python3 scripts/son.py",
     "masque": "python3 scripts/masque-glacage.py"
   },
   "dependencies": {

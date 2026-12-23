@@ -1,5 +1,5 @@
-import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { COULEURS, type PLANS, SORTIE, calendrier } from "./config.ts";
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { COULEURS, DICTEE, SONS, type PLANS, SORTIE, calendrier } from "./config.ts";
 import { Bientot, type PropsPlan } from "./composants/Base.tsx";
 import { P01Accroche } from "./plans/P01Accroche.tsx";
 import { P02Facture } from "./plans/P02Facture.tsx";
@@ -42,6 +42,7 @@ export const Film: React.FC<Pick<PropsPlan, "photo" | "fichiers">> = ({ photo, f
   const plans = calendrier();
   return (
     <AbsoluteFill style={{ backgroundColor: COULEURS.fond }}>
+      <Son fichiers={fichiers} />
       {plans.map(({ plan, debut, duree }, i) => {
         const locale = image - debut;
         const suivant = plans[i + 1]?.plan.id;
@@ -56,5 +57,26 @@ export const Film: React.FC<Pick<PropsPlan, "photo" | "fichiers">> = ({ photo, f
         );
       })}
     </AbsoluteFill>
+  );
+};
+
+/** Deux pistes séparées (musique, bruitages), plus la voix du plan 4 si elle existe. */
+const Son: React.FC<Pick<PropsPlan, "fichiers">> = ({ fichiers }) => {
+  const { volumes } = SONS;
+  const dictee = calendrier().find((p) => p.plan.id === "dictee");
+  const baisse = (image: number) => {
+    if (!dictee || !fichiers?.voix) return volumes.musique;
+    // La musique s'efface sous la voix, puis revient.
+    const t = Math.min((image - dictee.debut + 6) / 12, (dictee.debut + dictee.duree + 6 - image) / 12);
+    return volumes.musique + (volumes.musiqueSousLaVoix - volumes.musique) * Math.max(0, Math.min(1, t));
+  };
+  return (
+    <>
+      {fichiers?.musique ? <Audio src={staticFile(fichiers.musique)} volume={baisse} /> : null}
+      <Audio src={staticFile(SONS.bruitages)} volume={volumes.bruitages} />
+      {dictee && fichiers?.voix ? (
+        <Sequence from={dictee.debut + DICTEE.debut}><Audio src={staticFile(fichiers.voix)} volume={volumes.voix} /></Sequence>
+      ) : null}
+    </>
   );
 };
