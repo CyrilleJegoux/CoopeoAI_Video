@@ -150,6 +150,12 @@ export const ECLAIR = {
   reflet: { couleur: "#FFEFE0", opacite: 0.55, debut: 20, duree: 90 },
 } as const;
 
+/** Phrase dictée du plan 4 (en images) : à caler sur la voix quand elle sera enregistrée. */
+export const DICTEE = { debut: 12, duree: 38 } as const;
+
+/** Images pendant lesquelles un plan finit de sortir sous le plan suivant. */
+export const SORTIE = 20;
+
 // ───────────────────────────── 6. PLANS ─────────────────────────────
 
 export type Plan = {

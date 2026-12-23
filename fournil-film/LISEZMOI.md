@@ -7,4 +7,4 @@
 - **Remplacer la photo de l'éclair** : même nom de fichier, puis `npm run masque` pour recalculer la zone du reflet.
 - **Voir le film sur son ordinateur** : `npm install`, puis `npm run studio`.
 
-Avancement : étape 1 (éclair seul), images dans `apercus/`.
+Avancement : étape 2 (plans 1 à 6), images et extrait dans `apercus/`.
