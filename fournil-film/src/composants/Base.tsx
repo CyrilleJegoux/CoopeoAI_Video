@@ -11,6 +11,8 @@ export type PropsPlan = {
   duree: number;
   suivant?: string;
   photo: { largeur: number; hauteur: number };
+  /** Fichiers facultatifs présents dans assets/. */
+  fichiers?: { logo?: string; croque?: string };
 };
 
 type PropsCalque = { x?: number; y?: number; zoom?: number; angle?: number; opacite?: number; origine?: [number, number]; children: ReactNode };
@@ -57,21 +59,21 @@ export const Coche: React.FC<{ x: number; y: number; p: number }> = ({ x, y, p }
     </g>
   );
 
-type PropsTitre = { image: number; lignes: readonly string[]; debuts: readonly number[]; y: number; fin: number };
+type PropsTitre = { image: number; lignes: readonly string[]; debuts: readonly number[]; y: number; fin: number; t?: number };
 /** Titres : chaque ligne monte derrière son cache, puis reste parfaitement immobile. */
-export const Titre: React.FC<PropsTitre> = ({ image, lignes, debuts, y, fin }) => (
+export const Titre: React.FC<PropsTitre> = ({ image, lignes, debuts, y, fin, t = 27 }) => (
   <Dessin>
     {lignes.map((l, i) => {
       const base = y + i * 33;
       const arrivee = ressort(image, debuts[i], 12);
       const depart = part(image, fin, fin + 8);
-      const id = `cache-${debuts[i]}-${i}-${l.length}`;
+      const id = `cache-${y}-${debuts[i]}-${i}`;
       if (image < debuts[i] || depart >= 1) return null;
       return (
         <g key={l}>
           <clipPath id={id}><rect x={0} y={base - 26} width={640} height={35} /></clipPath>
           <g clipPath={`url(#${id})`}>
-            <Texte x={36} y={base + (1 - arrivee) * 36 - depart * 36} t={27} g={POLICE.titre}>{l}</Texte>
+            <Texte x={36} y={base + (1 - arrivee) * 36 - depart * 36} t={t} g={POLICE.titre}>{l}</Texte>
           </g>
         </g>
       );
@@ -79,9 +81,26 @@ export const Titre: React.FC<PropsTitre> = ({ image, lignes, debuts, y, fin }) =
   </Dessin>
 );
 
+/** Doigt qui touche l'écran, pointe en (x, y). `appui` : 0 → 1 → 0. */
+export const Doigt: React.FC<{ x: number; y: number; appui?: number; o?: number }> = ({ x, y, appui = 0, o = 1 }) =>
+  o <= 0 ? null : (
+    <g opacity={o}>
+      {appui > 0 ? <circle cx={x} cy={y} r={8 + appui * 12} fill={COULEURS.texte} opacity={0.14 * appui} /> : null}
+      <g transform={`translate(${x} ${y}) rotate(-14) scale(${1.05 - appui * 0.13}) translate(0 2)`} style={{ filter: "drop-shadow(0 2px 3px rgba(31,41,37,.25))" }}>
+        <path d="M-4.5 3a4.5 4.5 0 019 0v13l9 2.2a7 7 0 015.3 7.6l-1.3 9a7 7 0 01-7 6h-9a8 8 0 01-6-2.8l-10.5-12.5a3.7 3.7 0 015.3-5.1l5.2 4.4z"
+          fill="#fff" stroke={COULEURS.texte} strokeWidth={2} strokeLinejoin="round" />
+      </g>
+    </g>
+  );
+
+/** Petite flèche « avant → après ». */
+export const Fleche: React.FC<{ x: number; y: number; c?: string; o?: number }> = ({ x, y, c = COULEURS.texte, o }) => (
+  <Trait d={`M${x} ${y}h15m-6-5l6 5-6 5`} c={c} e={2} o={o} />
+);
+
 export const Bientot: React.FC = () => (
   <Dessin>
-    <rect x={36} y={3} width={56} height={18} rx={9} fill={COULEURS.vertClair} />
-    <Texte x={64} y={16.4} t={12} g={POLICE.fort} c={COULEURS.vertTexte} a="middle">{ETIQUETTE_BIENTOT}</Texte>
+    <rect x={36} y={336} width={60} height={19} rx={9.5} fill={COULEURS.vert} />
+    <Texte x={66} y={349.9} t={12.5} g={POLICE.fort} c="#fff" a="middle">{ETIQUETTE_BIENTOT}</Texte>
   </Dessin>
 );

@@ -5,6 +5,7 @@ import { Eclair } from "../composants/Eclair.tsx";
 export type PropsEclair = {
   /** Taille réelle du fichier photo (mesurée au lancement). */
   photo: { largeur: number; hauteur: number };
+  fichiers?: { logo?: string; croque?: string };
   /** Pour comparer : force la taille de l'image de référence, même si la photo devient floue. */
   agrandir?: boolean;
 };

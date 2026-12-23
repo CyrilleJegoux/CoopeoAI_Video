@@ -11,10 +11,11 @@ type Props = {
   ombre?: boolean;
   /** Avancée du reflet, de 0 (pas encore entré) à 1 (sorti). */
   reflet?: number;
+  fichier?: string;
 };
 
 /** Toujours la photo fournie, jamais redessinée. L'ombre et le reflet sont des calques. */
-export const Eclair: React.FC<Props> = ({ largeur, ratio, redresse, ombre, reflet = 0 }) => {
+export const Eclair: React.FC<Props> = ({ largeur, ratio, redresse, ombre, reflet = 0, fichier = ECLAIR.fichier }) => {
   const hauteur = largeur * ratio;
   const { x, y, flou, opacite } = ECLAIR.ombre;
   const k = largeur / 944;
@@ -32,7 +33,7 @@ export const Eclair: React.FC<Props> = ({ largeur, ratio, redresse, ombre, refle
       }}
     >
       <Img
-        src={staticFile(ECLAIR.fichier)}
+        src={staticFile(fichier)}
         style={{
           ...image,
           filter: ombre

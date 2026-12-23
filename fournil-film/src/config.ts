@@ -134,12 +134,17 @@ export const nombre = (n: number, decimales = 0) => {
 export const euros = (n: number, decimales = 2) => `${nombre(n, decimales)}\u00A0€`;
 export const pourcent = (n: number, decimales = 0) => `${nombre(n * 100, decimales)}\u00A0%`;
 
+/** Logo officiel, version blanche. Facultatif : sinon le mot « Fournil » en Inter. */
+export const LOGOS = ["logo-fournil.svg", "logo-fournil.png"] as const;
+
 // ───────────────────────────── 5. L'ÉCLAIR ─────────────────────────────
 
 export const ECLAIR = {
   fichier: "eclair-detoure.png",
   /** Zone du glaçage, calculée depuis la photo : `npm run masque` si la photo change. */
   masqueGlacage: "derives/eclair-masque-glacage.png",
+  /** Même cadrage que la photo entière. Facultatif : sans lui, pas de bouchée au plan 16. */
+  fichierCroque: "eclair-croque.png",
   /** Rotation qui remet la photo à l'horizontale, pour les interfaces. */
   angleRedresse: 20,
   /** Largeurs visées (px). Limitées à la taille réelle du fichier tant que ci-dessous = false. */
@@ -227,9 +232,10 @@ export const PLANS = [
   { id: "equipe", mesures: 5, actif: true, bientot: false,
     titres: ["Toute l’équipe avance sur les mêmes infos."],
     textes: { prenom1: "Cathy", prenom2: "Nico",
-      m1: "Pourquoi on commande ce produit-là\u00A0?", m2: "Parce que la qualité est meilleure.",
-      m3: "Attention, regarde la recette de l’éclair\u00A0: on a perdu 4 points de marge.",
-      m4: "C’est bon, j’ai modifié. Il faudra goûter et valider la nouvelle recette.",
+      m1a: "Pourquoi on commande ce produit-là\u00A0?", m2a: "Parce que la qualité est meilleure.",
+      m3a: "Attention, regarde la recette de l’éclair\u00A0:",
+      m3b: `on a perdu ${Math.round((CALCULS.margeAvant - CALCULS.margeApres) * 100)} points de marge.`,
+      m4a: "C’est bon, j’ai modifié. Il faudra goûter", m4b: "et valider la nouvelle recette.", jointe: "Éclair",
       etiquette: "Nouvelle recette à goûter" } },
   { id: "boucle", mesures: 2, actif: true, bientot: false,
     titres: ["Tout part de vos factures."],

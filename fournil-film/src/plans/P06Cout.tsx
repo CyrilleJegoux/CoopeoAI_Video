@@ -9,7 +9,7 @@ const T = PLAN.textes;
 /** La goutte touche l'éclair sur la 2e mesure. */
 const IMPACT = 4 * TEMPS;
 
-export const P06Cout: React.FC<PropsPlan> = ({ image, duree, photo }) => {
+export const P06Cout: React.FC<PropsPlan> = ({ image, duree, suivant, photo }) => {
   // La carte « Éclair » du plan 5 s'ouvre et laisse sortir l'éclair.
   const n = ressort(image, 0, 14);
   const b = mixBoite({ x: 44, y: 112, l: 144, h: 60, r: 10 }, { x: 28, y: 136, l: 266, h: 116, r: 20 }, n);
@@ -37,7 +37,7 @@ export const P06Cout: React.FC<PropsPlan> = ({ image, duree, photo }) => {
       <Calque x={-sortie * 360}>
         <Dessin><Carte b={b} o={1 - lineaire(image, 4, 13)} /></Dessin>
         <Calque zoom={mix(0.3, 1, n)} origine={[161, 194]} x={mix(-45, 0, n)} y={mix(-52, 0, n) + pulse(image, IMPACT, 9) * 4}>
-          <EclairPose x={161} y={194} l={250} photo={photo} />
+          {image < duree || suivant !== "production" ? <EclairPose x={161} y={194} l={250} photo={photo} /> : null}
         </Calque>
         <Dessin>
           <Texte x={160} y={278} t={14} g={500} c={C.texteSecondaire} a="middle" o={lineaire(image, 12, 18)}>{T.prix} : {euros(DONNEES.eclair.prixVente)}</Texte>
