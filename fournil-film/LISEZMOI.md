@@ -10,7 +10,7 @@ Les vidéos sont dans `livrables/` : `film-fournil-avec-son.mp4` et `film-fourni
 
 ## Ajouter un fichier
 Le déposer dans `assets/` avec le nom exact donné dans `assets/A-COMPLETER.md` (logo, éclair croqué, musique, voix). Il est utilisé au rendu suivant.
-- Une vraie musique remplace la provisoire, mais il faut encore caler les changements de plan sur son tempo.
+- Le film n'a pas de musique tant que `musique.mp3` est absent. Une fois ajoutée, il faut encore caler les changements de plan sur son tempo.
 - Nouvelle photo d'éclair : lancer `npm run masque`. Photo croquée : lancer `npm run son` pour ajouter le croc.
 
 ## Commandes

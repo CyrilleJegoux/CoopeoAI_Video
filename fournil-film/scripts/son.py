@@ -1,4 +1,6 @@
-"""Compose la musique provisoire et les bruitages, sur deux pistes séparées.
+"""Compose les bruitages du film.
+
+La musique provisoire a été écartée : son code reste ici, mais rien ne l'écrit plus.
 
 Tout est synthétisé ici : aucun échantillon, aucune voix. Les sons suivent le
 calendrier de src/config.ts : si un plan est retiré, relancer `npm run son`.
@@ -524,5 +526,4 @@ def ecrire(x, nom, crete, finition=lambda x: x):
 
 
 SORTIE.mkdir(exist_ok=True)
-ecrire(mus.rendu(), "musique-provisoire.mp3", 0.7, relief)
 ecrire(bru.rendu(), "bruitages.mp3", 0.7)

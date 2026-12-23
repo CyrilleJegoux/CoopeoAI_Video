@@ -73,7 +73,7 @@ const Son: React.FC<Pick<PropsPlan, "fichiers">> = ({ fichiers }) => {
   return (
     <>
       {fichiers?.musique ? <Audio src={staticFile(fichiers.musique)} volume={baisse} /> : null}
-      <Audio src={staticFile(SONS.bruitages)} volume={volumes.bruitages} />
+      <Audio src={staticFile(SONS.bruitages)} volume={fichiers?.musique ? volumes.bruitages : volumes.bruitagesSeuls} />
       {dictee && fichiers?.voix ? (
         <Sequence from={dictee.debut + DICTEE.debut}><Audio src={staticFile(fichiers.voix)} volume={volumes.voix} /></Sequence>
       ) : null}
